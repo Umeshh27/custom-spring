@@ -1,0 +1,11 @@
+#!/bin/bash
+set -e
+
+psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "${POSTGRES_DB:-postgres}" <<-EOSQL
+    CREATE DATABASE tenant1_db;
+    CREATE DATABASE tenant2_db;
+    CREATE DATABASE tenant3_db;
+    GRANT ALL PRIVILEGES ON DATABASE tenant1_db TO "$POSTGRES_USER";
+    GRANT ALL PRIVILEGES ON DATABASE tenant2_db TO "$POSTGRES_USER";
+    GRANT ALL PRIVILEGES ON DATABASE tenant3_db TO "$POSTGRES_USER";
+EOSQL
